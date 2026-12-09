@@ -26,10 +26,10 @@ nav_order: 17
 Reading a long log sequentially conflates root causes with errors that merely propagate from them.
 
 ### Approach
-Three stages: (1) construct a hierarchical causal graph of subtasks and data dependencies; (2) search it top-down, checking each subtask against LLM-synthesized "virtual oracles"; (3) apply counterfactual screening to distinguish the root cause from propagated symptoms.
+Three stages: (1) construct a hierarchical causal graph of subtasks and data dependencies; (2) search it top-down, checking each subtask against LLM-synthesized "virtual oracles"; (3) apply counterfactual screening, four yes/no checks (were the inputs sound? is there a loop? did bad data arrive from upstream? was it corrected later?), to distinguish the root cause from propagated symptoms.
 
 ### Key results
-- Who&When, algorithm-generated subset: 76.8% agent and 52.0% step accuracy with ground truth; 45.6% step accuracy without it.
+- Who&When, algorithm-generated subset: 76.8% agent and 52.0% step accuracy with ground truth, about twice the best original Who&When method in that setting (27%); 45.6% step accuracy without ground truth.
 - Hand-crafted subset: 77.6% agent and 29.3% step accuracy; FAMAS remains stronger at the step level (41.4%).
 - No re-execution and no training.
 - **Profile:** Known failure: yes · Re-runs: no · Full trace: yes · Production: no

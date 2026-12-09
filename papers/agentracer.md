@@ -29,8 +29,9 @@ Labeled failure data are too scarce to train a model for step-level attribution.
 A data-generation pipeline. *Counterfactual replay:* in failed runs, each step is corrected in turn and the run re-executed; the earliest successful correction provides the label. *Fault injection:* in successful runs, a step is deliberately corrupted and retained only if the run then fails. This yields over 2,000 labeled failures, on which an 8B-parameter model is trained with reinforcement learning, with partial credit for predictions near the correct step.
 
 ### Key results
-- Who&When, hand-crafted subset: step accuracy 1.7% → 20.7% after training; agent accuracy 69.1%.
-- Outperforms substantially larger general-purpose models, including its own teacher model.
+- Who&When, hand-crafted subset: step accuracy of the base model (Qwen3-8B) rises from 1.7% to 20.7% after training, compared with 17.2% for Claude-Sonnet-4; agent accuracy 69.1%.
+- Algorithm-generated subset: 42.9% step accuracy vs. 40.7% for Claude.
+- Outperforms substantially larger general-purpose models, including its own teacher model, though at the step level the margin over Claude is only 2–4 points.
 - The reported "up to 18%" improvement is a best case; CHIEF subsequently surpassed it.
 - **Profile:** Known failure: yes · Re-runs: only to build training data · Full trace: yes · Production: no
 

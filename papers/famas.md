@@ -30,7 +30,8 @@ Spectrum-based fault localization (SBFL), adapted from classical software debugg
 
 ### Key results
 - Who&When: 57.6% agent-level and 29.4% step-level accuracy, outperforming 12 baselines without training.
-- Approximately twice the step-level accuracy of the best original Who&When method (29.4% vs. 14.2%).
+- About 1.5× the step-level accuracy of the best Who&When method in the same setting (the paper reports +49%). The often-quoted 14.2% for Who&When is an average that includes settings without the ground-truth answer, so it is not the right comparison point.
+- Spectrum analysis itself takes under a minute; nearly all of the cost is re-execution.
 - Cost: about 105 minutes per failure on average and 6–8× the tokens of reasoning-based methods.
 - **Profile:** Known failure: yes · Re-runs: yes, 20 times · Full trace: yes · Production: no
 
@@ -47,11 +48,12 @@ It transfers an established software engineering technique to agent systems.
 - The underlying technique is well understood, so its strengths and failure modes are known.
 
 ### Limitations
-- High cost: 100 failures per day would require roughly 175 hours of re-execution.
+- High cost: 100 failures per day would require roughly 175 hours of re-execution (38 minutes for simple cases, up to 248 minutes for complex ones).
 - It requires a known failure and a replayable environment.
+- Evaluation is limited to Who&When; no production agents.
 
 ### Opportunities for improvement
-- *To be added.*
+- Lower re-execution cost, and a safe execution environment (a sandbox) before the method could be applied where actions have real-world side effects.
 
 ### Methodology
 Adaptation of a classical technique, with a suspiciousness formula modified for multi-agent behavior, evaluated against a broad set of baselines.

@@ -30,7 +30,8 @@ The trajectory is segmented at re-planning points, one hypothesis is formed per 
 
 ### Key results
 - Failures repaired: 17.6% (Who&When), 27.5% (GAIA Level 1), 49% (mathematics, a different framework).
-- 30–60% of hypotheses are validated or refuted.
+- 30–60% of hypotheses are validated or refuted; a hypothesis is validated when at least 2 of 3 replays succeed.
+- Inconclusive outcomes are common: 58–67% on Who&When and 29% on GAIA Level 1.
 - Cost: about 3 attempts × 3 replays ≈ 9 partial executions per failure.
 - **Profile:** Known failure: yes · Re-runs: yes (targeted) · Full trace: yes, plus saved checkpoints · Production: no
 

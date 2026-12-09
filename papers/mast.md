@@ -49,9 +49,10 @@ It establishes a shared vocabulary for multi-agent failures.
 ### Limitations
 - It characterizes *what kind* of failure occurred, not *which step* caused it.
 - Evaluation uses open-source frameworks on coding, mathematics, and general tasks rather than production systems.
+- Category percentages differ across the paper's figures because they count different sets of runs; the main figure (p. 2) is the reference.
 
 ### Opportunities for improvement
-- *To be added.*
+- Validation of the taxonomy on production traces, since it is derived entirely from research frameworks and benchmark tasks.
 
 ### Methodology
 Grounded theory on execution traces (label, group, reconcile), followed by automated labeling with a validated LLM judge.

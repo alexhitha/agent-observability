@@ -30,7 +30,8 @@ Domain policies and tool schemas are compiled into checkable constraints, each c
 
 ### Key results
 - Benchmark: 170 annotated failed trajectories across 11 settings and 9 failure categories (κ = 0.89).
-- Step accuracy: τ-bench 18.8 → 42.7, Magentic-One 22.7 → 36.4, Flash 64.3 → 82.5; the reported "+75%" is the average relative gain.
+- Step accuracy: τ-bench 18.8 → 42.7, Magentic-One 22.7 → 36.4, Flash 64.3 → 82.5, RelWork 32.6 → 61.5; the reported "+75%" is the average relative gain.
+- A policy document helps where one exists: on τ-bench the evidence report raised step accuracy from 29.9 to 42.7, whereas on Flash, which has none, the change was 80.2 to 81.7.
 - The most frequent failure category is misinterpretation of tool output.
 - **Profile:** Known failure: yes · Re-runs: no · Full trace: yes, plus policy and tool schemas · Production: partly (an incident-management setting)
 
@@ -48,8 +49,9 @@ It makes failure diagnosis auditable.
 
 ### Limitations
 - It requires high-quality constraints for each domain.
-- Noisy or downstream violations can mislead the judge.
-- Accuracy on Magentic-One remains around 36%.
+- Noisy or downstream violations can mislead the judge, much as a flaky test misleads a developer.
+- Accuracy on Magentic-One remains around 36%; long runs remain difficult.
+- The authors also note that the 9 categories may not cover new domains, that LLM cost is significant, that explanations should not be over-trusted, and that logs contain private data.
 
 ### Opportunities for improvement
 - The method detects violated constraints but cannot detect a constraint that was never specified. In practice, missing rules are among the hardest faults to find.

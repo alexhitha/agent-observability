@@ -48,7 +48,7 @@ It provides the most explicit bridge between established operations practice and
 - As a preprint survey without experiments, its contribution is conceptual.
 
 ### Opportunities for improvement
-- *To be added.*
+- Empirical validation of the four-stage framework on deployed agent systems.
 
 ### Methodology
 The authors adapt the structure of AIOps for microservices and map agent-specific phenomena onto it.

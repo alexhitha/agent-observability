@@ -30,7 +30,7 @@ AgentErrorTaxonomy (memory, reflection, planning, action, system) and AgentError
 
 ### Key results
 - Step accuracy 45% vs. 28% for the strongest baseline; all-correct accuracy 24.3% vs. 0.3%.
-- Household task success after up to five feedback rounds: 21→55%, 48→74%, 60→84%; smaller models benefit most.
+- Household task success after up to five feedback rounds: GPT-4o-mini 21→55%, Qwen3-8B 48→74%, Qwen3-80B 60→84%, at the same token budget as the baselines; smaller models benefit most.
 - Exhaustive correction of every step succeeds in only 12% of cases, indicating that LLM-proposed corrections are often not genuine fixes.
 - **Profile:** Known failure: yes · Re-runs: yes · Full trace: yes · Production: no
 

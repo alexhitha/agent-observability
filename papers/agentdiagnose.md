@@ -26,7 +26,7 @@ nav_order: 24
 Binary task success is too coarse, and production runs lack a ground-truth answer.
 
 ### Approach
-An LLM judge with a rubric (1–5) scores five competencies: backtracking and exploration, task decomposition, observation reading, self-verification, and objective quality. Visualizations (word clouds, embedding maps, timelines) expose patterns across many runs. Currently limited to the web domain.
+An LLM judge (Gemini 2.5 Pro with a rubric, 1–5) scores five competencies: backtracking and exploration, task decomposition, observation reading, self-verification, and objective quality. Visualizations (word clouds, embedding maps, timelines) expose patterns across many runs. Currently limited to the web domain.
 
 ### Key results
 - Correlation with human ratings r = 0.57 on 30 trajectories (0.78 for task decomposition, 0.39 for backtracking).

@@ -31,7 +31,8 @@ The *decisive error* is defined as the error whose correction would turn the fai
 ### Key results
 - Benchmark: 184 failed tasks from 127 multi-agent systems.
 - Annotation required 23–31 hours per annotator.
-- Best reported accuracy: 53.5% at the agent level and 14.2% at the step level; some methods fall below random.
+- Best reported accuracy: 53.5% at the agent level and 14.2% at the step level, the latter averaged across settings that include runs without the ground-truth answer; some methods fall below random.
+- Step-level attribution is intrinsically harder than agent-level: with 4 agents and 50 steps, random guessing yields 25% versus 2%, and the faulty step often appears correct when it executes.
 - **Profile:** Known failure: yes · Re-runs: no · Full trace: yes · Production: no
 
 ---
@@ -54,7 +55,7 @@ It turns an informal debugging question into a measurable task with a shared ben
 - Label quality: later work identifies ambiguous cases ([DoVer](dover.html)) and labels that do not mark the true point of no return ([AgentRx](agentrx.html)).
 
 ### Methodology
-Formal definition, then a labeled benchmark, then simple LLM baselines. Much subsequent work follows the same recipe.
+Formal definition, then a labeled benchmark, then simple LLM baselines. The binary-search strategy resembles `git bisect`. Much subsequent work follows the same recipe.
 
 ### Practitioner perspective
 In production incidents, the decisive fault is frequently distant from where the failure becomes visible. A counterfactual definition ("which correction would have prevented the failure?") aligns well with how engineers reason about root cause.

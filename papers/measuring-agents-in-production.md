@@ -62,7 +62,7 @@ It replaces assumptions about production agents with empirical evidence from dep
 Interviews coded with grounded theory, complemented by a survey for breadth.
 
 ### Practitioner perspective
-That reliability is the bottleneck mirrors enterprise software generally: diagnosing and correcting agent failures is an engineering problem as much as a modeling problem. The reported fragility under model upgrades, which leads teams to retain older models, is notable. An open question is why research methods for failure attribution see little production use.
+Teams appear to keep agents simple and short deliberately because failures are hard to diagnose: a longer run offers more places for a fault to hide and a larger gap between fault and failure. That reliability is the bottleneck mirrors enterprise software generally: diagnosing and correcting agent failures is an engineering problem as much as a modeling problem. The reported fragility under model upgrades, which leads teams to retain older models, is notable. An open question is why research methods for failure attribution see little production use.
 
 ### Open questions
 - Are scarce and proprietary deployments still the main barrier to studying production agents?

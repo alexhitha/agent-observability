@@ -30,8 +30,8 @@ TraceElephant: 220 failure traces from three agent systems with complete executi
 
 ### Key results
 - Full traces vs. outputs only: approximately 66% vs. 54% agent accuracy and 30% vs. 17% step accuracy; the reported "+76%" is relative (13 percentage points).
-- Access to a live environment adds little (30.3% → 33.3%).
-- Early faults are the hardest to attribute.
+- Five methods were compared: three prompting strategies, a static agent that searches the trace, and a dynamic agent that can also re-execute. The dynamic agent performed best, though access to a live environment adds little overall (30.3% → 33.3%).
+- Early faults are the hardest to attribute: on Magentic-One, 8% for early faults, 19% for middle, and 52% for late.
 - **Profile:** Known failure: yes · Re-runs: supported · Full trace: yes · Production: no
 
 ---

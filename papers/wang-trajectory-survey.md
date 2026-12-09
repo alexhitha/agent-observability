@@ -32,6 +32,7 @@ A structured review of 55 papers published between early 2025 and April 2026, or
 - 55 papers reviewed across 5 dimensions.
 - 4 families of attribution methods identified.
 - Step-level attribution accuracy remains limited across the literature.
+- Benchmarks are too similar to one another, and the field is shifting toward full observability (complete traces).
 
 ---
 
