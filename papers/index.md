@@ -30,6 +30,7 @@ Papers marked *preprint* had not appeared at a peer-reviewed venue at the time o
 | [AgentOps Survey](agentops-survey.html) | 2025 | Run agents like any production system; don't blame the model too early |
 | [Who&When](who-and-when.html) | 2025 | Defined the task; LLMs are bad at it |
 | [MAST](mast.html) | 2025 | Shared names for multi-agent failures, like error codes |
+| [AgentFail](agentfail.html) | 2025 | Root causes, not symptoms, organized by how failures are repaired (summary only) |
 | [AgentDebug](agentdebug.html) | 2025 | One early error cascades; find it, give feedback, re-run |
 | [FAMAS](famas.html) | 2025 | Re-run 20 times; actions common in failing runs are suspicious |
 | [CHIEF](chief.html) | 2026 | Rebuild the log as a causal graph; separate cause from symptom |

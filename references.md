@@ -23,6 +23,8 @@ Luo, Q., Hariri, F., Eloussi, L., & Marinov, D. (2014). An empirical analysis of
 
 Ma, M., Zhang, J., Yang, F., et al. (2026). DoVer: Intervention-driven auto debugging for LLM multi-agent systems. In *Proceedings of the International Conference on Learning Representations (ICLR)*. arXiv:2512.06749.
 
+Ma, X., Xie, X., Wang, Y., et al. (2025). Demystifying the lifecycle of failures in platform-orchestrated agentic workflows. *arXiv:2509.23735*.
+
 Ou, T., Guo, W., Gandhi, A., Neubig, G., & Yue, X. (2025). AgentDiagnose: An open toolkit for diagnosing LLM agent trajectories. In *Proceedings of EMNLP 2025: System Demonstrations*.
 
 Pan, M. Z., Arabzadeh, N., et al. (2026). Measuring agents in production. In *Proceedings of the International Conference on Machine Learning (ICML)*. arXiv:2512.04123.
