@@ -7,11 +7,11 @@ permalink: /papers/
 
 # Papers
 
-One page per paper: a summary, then my reflection.
+One note per paper: a summary, followed by a critical reflection.
 
-Each method paper has a one-line **profile** with four questions: **Known failure?** (does it need to know the run failed) · **Re-runs?** (does it run the agent again) · **Full trace?** (does it need inputs and tool calls, or only outputs) · **Production?** (was it tested on real deployed agents).
+Each method paper has a one-line **profile** with four questions: **Known failure?** (does it need to know the run failed) · **Re-runs?** (does it run the agent again) · **Full trace?** (does it need inputs and tool calls, or only outputs) · **Production?** (was it evaluated on deployed agents).
 
-Papers marked *preprint* had not appeared at a peer-reviewed venue when I read them.
+Papers marked *preprint* had not appeared at a peer-reviewed venue at the time of reading.
 {: .note }
 
 ## Reading now
@@ -24,7 +24,7 @@ Papers marked *preprint* had not appeared at a peer-reviewed venue when I read t
 
 ## Read
 
-| Paper | Year | One-line takeaway |
+| Paper | Year | Key takeaway |
 |---|---|---|
 | [Trajectory Analysis Survey](wang-trajectory-survey.html) | 2026 | Agents are harder to debug than normal software; step-level fault finding is still weak |
 | [AgentOps Survey](agentops-survey.html) | 2025 | Run agents like any production system; don't blame the model too early |

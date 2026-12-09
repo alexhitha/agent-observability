@@ -5,7 +5,7 @@ nav_order: 2
 
 # Weekly Log
 
-Newest week first. Each entry lists what I read, two or three points per paper, and open questions.
+A chronological record of reading, newest first. Each entry lists the papers read, their main points, and open questions.
 
 ---
 
@@ -16,13 +16,13 @@ Newest week first. Each entry lists what I read, two or three points per paper, 
 - [An Empirical Analysis of Flaky Tests](papers/flaky-tests.html) (Luo et al., FSE 2014). *Reading.*
 
 **Open questions**
-- *To fill in after reading.*
+- *To be added after reading.*
 
 ---
 
 ## Before this log (Sept – Nov 2026)
 
-Papers read before I started the weekly log. Each has its own page.
+Papers read before the weekly log began. Each has its own note.
 
 - **Maps:** [Trajectory Analysis Survey](papers/wang-trajectory-survey.html), [AgentOps Survey](papers/agentops-survey.html)
 - **Defining the problem:** [Who&When](papers/who-and-when.html), [MAST](papers/mast.html), [AgentDebug](papers/agentdebug.html)

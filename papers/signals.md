@@ -11,56 +11,60 @@ nav_order: 23
 - **Venue / Year:** arXiv, 2026 (*preprint*)
 - **Link:** [arXiv 2604.00356](https://arxiv.org/abs/2604.00356)
 - **Status:** Read
-- **Themes:** [Which runs to look at](../themes.html#which-runs-to-look-at)
+- **Themes:** [Production triage and evaluation](../themes.html#production-triage-and-evaluation)
 
-> **One-line takeaway:** You can't review every run; cheap signals with no LLM calls pick the ones worth a look.
+> **Key takeaway.** Since not every run can be reviewed, inexpensive signals computed without LLM calls select the runs most worth reviewing.
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-In production, teams cannot review every agent run. Which ones first?
+In production, teams cannot review every agent run. Which runs should be reviewed first?
 
-### Key idea
-Signals computed without any LLM calls: interaction (misalignment, stagnation, disengagement, satisfaction), execution (failure, loop), and environment (exhaustion). They are not quality scores; they flag runs worth reviewing. The bigger goal is turning production runs into training data.
+### Approach
+Signals computed without LLM calls: interaction (misalignment, stagnation, disengagement, satisfaction), execution (failure, looping), and environment (resource exhaustion). Signals flag runs for review rather than score quality. The broader goal is to convert production runs into training data.
 
-### Key numbers
-- Useful runs found: 82% with signals, 74% with a long-conversation heuristic, 54% random.
-- Among *successful* runs: 67% / 50% / 41%. Passed, but still buggy.
-- 1.52× fewer reviews per useful run.
+### Key results
+- Informative runs selected: 82% (signals), 74% (long-conversation heuristic), 54% (random).
+- Among *successful* runs: 67% / 50% / 41%, indicating runs that passed yet contained defects.
+- 1.52× fewer reviews per informative run.
 - **Profile:** Known failure: no · Re-runs: no · Full trace: interaction and tool events · Production: industry authors, benchmark data
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-Triage: where to spend scarce human review time.
+### Problem addressed
+It addresses triage: allocating scarce human review effort.
 
-### What I liked
-- Written by an industry team for a real production need.
-- Cheap enough to run on every trace, like counters and alert rules.
-- Environment problems (rate limits, outages) are kept out of training: not the agent's fault.
+### Strengths
+- Written by an industry team for a genuine production need.
+- Inexpensive enough to compute on every trace, analogous to counters and alert rules.
+- Environment-caused issues (rate limits, outages) are excluded from training, correctly separating triggers from agent faults.
 
-### What I didn't like
-- Phrase matching misses how people really talk: politeness, sarcasm, silent users. Tests use LLM-simulated users (τ-bench), so emotion signals are under-tested.
-- Signals vs. the simple heuristic is not statistically significant (p = 0.23); expert agreement is moderate.
-- It misses fluent but factually wrong runs (the authors say so too).
+### Limitations
+- Phrase matching may miss how users actually express dissatisfaction (politeness, sarcasm, silence); evaluation uses LLM-simulated users (τ-bench), so these signals are under-tested.
+- The difference from the simple heuristic is not statistically significant (p = 0.23), and expert agreement is moderate.
+- Fluent but factually incorrect runs are missed, as the authors acknowledge.
 
-### Where it could improve
-- Pair with validators and outcome checks.
-- It looks inside one run at a time. Patterns that only appear across many runs are out of reach.
+### Opportunities for improvement
+- Combining signals with validators and outcome checks.
+- Signals operate within a single run; patterns visible only across many runs are out of scope.
 
-### How they approached it
-Rules and repetition checks, compared against heuristic and random sampling.
+### Methodology
+Rule-based and repetition-based detectors compared against heuristic and random sampling.
 
-### My thoughts from practice
-This is tiered alerting: cheap signals on every run, an LLM judge on the flagged ones, a human on the top few.
+### Practitioner perspective
+The design corresponds to tiered alerting in operations: inexpensive signals on every run, an LLM judge on flagged runs, and human review of the highest-priority cases.
 
-### Connections
+### Relation to other work
 - [AgentDiagnose](agentdiagnose.html): the LLM-judge tier.
-- [Measuring Agents in Production](measuring-agents-in-production.html): why triage matters.
+- [Measuring Agents in Production](measuring-agents-in-production.html): motivates the need for triage.
+
+---
+
+**Cite as:** Chen, S., Hafeez, A., & Paracha, S. (2026). Signals: Trajectory sampling and triage for agentic interactions. *arXiv:2604.00356*.

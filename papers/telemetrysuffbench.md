@@ -11,56 +11,60 @@ nav_order: 22
 - **Venue / Year:** arXiv, 2026 (*preprint*)
 - **Link:** [arXiv 2608.07899](https://arxiv.org/abs/2608.07899)
 - **Status:** Read
-- **Themes:** [What must be recorded](../themes.html#what-must-be-recorded)
+- **Themes:** [Observability and evidence](../themes.html#observability-and-evidence)
 
-> **One-line takeaway:** Telemetry that detects a failure almost never shows where it started.
+> **Key takeaway.** Telemetry sufficient to detect a failure is almost never sufficient to locate its origin.
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-Is the monitoring data teams collect enough to find where a failure began, not just that it happened?
+Is the monitoring data that teams collect adequate to determine where a failure originated, rather than only that it occurred?
 
-### Key idea
-Synthetic multi-step traces with planted silent faults (a valid-looking but wrong reference, so no tool errors). Models see different amounts of evidence, from coarse OpenTelemetry-style views to full traces with single fields removed. The fault moves through stages: origin → activation → first visible → symptom → terminal.
+### Approach
+Synthetic multi-step traces with planted silent faults (a valid-looking but incorrect reference, so that no tool error is raised). Models receive varying evidence, from coarse OpenTelemetry-style views to full traces with individual fields removed. Fault progression is modeled as origin → activation → first visible → symptom → terminal.
 
-### Key numbers
-- Coarse views: 99.5–100% detection, at most 0.5% origin accuracy. 98–99% of guesses name the symptom.
-- Full telemetry: 33.8%–97.2% origin accuracy across 5 models.
-- Hiding the decision content: 0% for every model.
-- When evidence is ambiguous, most models guess instead of saying "can't tell." A prompt to rule out other origins first cut wrong guesses for 3 of 5 models, at the cost of more unnecessary "can't tell" answers.
+### Key results
+- Coarse views: 99.5–100% detection but at most 0.5% origin accuracy; 98–99% of predictions name the symptom.
+- Full telemetry: 33.8%–97.2% origin accuracy across five models.
+- Removing decision content reduces accuracy to 0% for every model.
+- Under ambiguous evidence, most models guess rather than abstain; instructing them to rule out alternative origins first reduced incorrect guesses for three of five models, at the cost of more unnecessary abstentions.
 - **Profile:** Known failure: no · Re-runs: no · Full trace: yes, plus reduced views · Production: no
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-It separates detection, localization, and "I don't know."
+### Problem addressed
+It distinguishes detection, localization, and appropriate abstention as separate capabilities.
 
-### What I liked
-- It speaks the language of production observability.
-- Careful science: fixed tests and a holdout.
-- The lesson in one line: log who decided what, and what it pointed to.
-- Hiding tool details sometimes helps. The right fields matter more than more logs.
+### Strengths
+- It is framed in the vocabulary of production observability.
+- The experimental design is careful, with fixed test sets and a holdout.
+- Its practical implication is concise: record who decided what, and what that decision referenced.
+- Removing tool details sometimes improves accuracy; the choice of fields matters more than log volume.
 
-### What I didn't like
-- Synthetic traces, one fault family, few repeats.
-- On real TraceElephant traces, full telemetry gets only 10–24%, vs. 97% on synthetic ones.
+### Limitations
+- Synthetic traces, a single fault family, and few repetitions.
+- On real TraceElephant traces, full telemetry achieves only 10–24%, compared with 97% on synthetic data.
 
-### Where it could improve
-- Production traces (the authors' own future work).
+### Opportunities for improvement
+- Evaluation on production traces, which the authors identify as future work.
 
-### How they approached it
-Controlled experiments: hold the fault fixed, change only what evidence the model sees.
+### Methodology
+Controlled experiments that hold the fault constant and vary only the evidence presented.
 
-### My thoughts from practice
-Counts and totals tell you something is wrong. Only step and time detail tell you where. Testing finds failures; debugging finds faults.
+### Practitioner perspective
+Aggregate counts indicate that something is wrong; only step-level and temporal detail indicate where. Testing reveals failures; debugging locates faults.
 
-### Connections
-- [TraceElephant](traceelephant.html): full traces help; this paper says which fields.
-- [AgentDebug](agentdebug.html): fault → error → failure.
+### Relation to other work
+- [TraceElephant](traceelephant.html): full traces help; this paper identifies which fields.
+- [AgentDebug](agentdebug.html): the fault → error → failure chain.
+
+---
+
+**Cite as:** Zhu, Y., & Pu, P. (2026). TelemetrySuffBench: Is agent telemetry sufficient for failure-origin diagnosis? *arXiv:2608.07899*.

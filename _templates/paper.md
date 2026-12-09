@@ -9,51 +9,37 @@ nav_order: 99
 
 - **Authors:** ...
 - **Venue / Year:** ...
-- **Link:** [arXiv ...](https://arxiv.org/abs/...)
-- **Status:** Reading | Read | Reflected
-- **Themes:** [theme](../themes.html#...)
+- **Link:** ...
+- **Status:** Reading | Read
+- **Themes:** [Theme](../themes.html#anchor)
 
-> **One-line takeaway:** ...
+> **Key takeaway.** ...
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-...
-
-### Key idea
-...
-
-### Key numbers
+### Approach
+### Key results
 - ...
+- **Profile:** Known failure: · Re-runs: · Full trace: · Production:
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-...
+### Problem addressed
+### Strengths
+### Limitations
+### Opportunities for improvement
+### Methodology
+### Practitioner perspective
+### Relation to other work
 
-### What I liked
-- ...
+---
 
-### What I didn't like
-- ...
-
-### Where it could improve
-- ...
-
-### How they approached it
-How they framed the problem, structured the paper, and argued their case.
-...
-
-### My thoughts from practice
-Where this matches or clashes with what I have seen troubleshooting production systems.
-...
-
-### Connections
-- [Other paper](other-paper.html): ...
+**Cite as:** ...

@@ -1,24 +1,24 @@
 ---
 title: About
-nav_order: 7
+nav_order: 8
 ---
 
 # About
 
-These are my reading notes on AI agent observability. I have worked for many years building and troubleshooting production software systems, and that background shapes my reflections.
+These notes survey and critically assess research on the observability, evaluation, and debugging of LLM-based agents. The author has many years of experience building and troubleshooting large-scale production software systems; that experience informs the "Practitioner perspective" section of each note, which is kept separate from the papers' own claims.
 
 ## Use of AI
 
 **Tool:** Claude (Anthropic), used through Claude Code.
 
-**What it is used for:**
-- Finding papers and checking their details (authors, venue, year, links).
-- Typing up my handwritten notes from the PDFs.
-- First drafts of the summaries and reflections, built from my own notes.
+**Uses:**
+- Locating papers and verifying bibliographic details (authors, venues, years, links).
+- Transcribing the author's handwritten annotations from the PDFs.
+- Drafting summaries and reflections from those annotations.
 - Building this website.
 
-**How I check it:**
-- A paper is marked *Read* or *Reflected* only after I have read it myself.
-- The reflections come from my own annotations. I review and revise every page before it goes live.
+**Verification:**
+- A paper is marked *Read* only after the author has read it.
+- Reflections are derived from the author's own annotations, and the author reviews and revises each note.
 
-I am responsible for all content on this site.
+The author is responsible for all content on this site.

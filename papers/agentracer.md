@@ -8,58 +8,62 @@ nav_order: 20
 {: .no_toc }
 
 - **Authors:** Guibin Zhang, Junhao Wang, Junjie Chen, Wangchunshu Zhou, Kun Wang, Shuicheng Yan
-- **Venue / Year:** ICLR 2026
+- **Venue / Year:** International Conference on Learning Representations (ICLR), 2026
 - **Link:** [arXiv 2509.03312](https://arxiv.org/abs/2509.03312)
 - **Status:** Read
-- **Themes:** [Finding which step caused a failure](../themes.html#finding-which-step-caused-a-failure)
+- **Themes:** [Failure attribution methods](../themes.html#failure-attribution-methods)
 
-> **One-line takeaway:** Train a small specialist model on failures made to order: fix steps in failed runs, and break steps in good ones.
+> **Key takeaway.** A small specialist model is trained on synthetically produced failures: corrections applied to failed runs and faults injected into successful ones.
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-There are too few labeled failures to train a model that finds the failing step.
+Labeled failure data are too scarce to train a model for step-level attribution.
 
-### Key idea
-A data factory. **Counterfactual replay:** in failed runs, fix one step at a time and re-run; the earliest fix that succeeds is the label. **Fault injection:** in successful runs, break a step on purpose, and keep it only if the run then fails. Over 2,000 labeled failures. An 8B model is then trained with reinforcement learning, with partial credit for a step close to the right one.
+### Approach
+A data-generation pipeline. *Counterfactual replay:* in failed runs, each step is corrected in turn and the run re-executed; the earliest successful correction provides the label. *Fault injection:* in successful runs, a step is deliberately corrupted and retained only if the run then fails. This yields over 2,000 labeled failures, on which an 8B-parameter model is trained with reinforcement learning, with partial credit for predictions near the correct step.
 
-### Key numbers
-- Who&When hand-crafted subset: step accuracy 1.7% → 20.7% after training; agent 69.1%.
-- Beats much larger general models, and its own teacher model.
-- "Up to 18%" better is the best case. CHIEF later beat it.
+### Key results
+- Who&When, hand-crafted subset: step accuracy 1.7% → 20.7% after training; agent accuracy 69.1%.
+- Outperforms substantially larger general-purpose models, including its own teacher model.
+- The reported "up to 18%" improvement is a best case; CHIEF subsequently surpassed it.
 - **Profile:** Known failure: yes · Re-runs: only to build training data · Full trace: yes · Production: no
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-The "too few labels" problem.
+### Problem addressed
+It addresses the scarcity of labeled failures.
 
-### What I liked
-- Injected faults give perfect labels, because you know exactly which step you broke. Like mutation testing.
-- A small self-hosted model: cheap at run time, and logs stay inside the company. Good for privacy and cost.
-- Figure 4 shows a pattern I know well: the loudest error is rarely the root cause.
+### Strengths
+- Injected faults provide exact labels, since the corrupted step is known, analogous to mutation testing.
+- A small self-hosted model is inexpensive at inference time and keeps logs within the organization, which matters for privacy and cost.
+- Figure 4 illustrates a pattern familiar from incident response: the most conspicuous error is rarely the root cause.
 
-### What I didn't like
-- Planted faults may not look like real ones. You can only inject the faults you imagine.
-- GAIA tasks appear in both training data and the Who&When test set, which raises a leakage question.
-- No limitations section.
+### Limitations
+- Injected faults may not resemble naturally occurring ones; only faults that can be anticipated can be injected.
+- GAIA tasks appear in both the training data and the Who&When test set, which raises a leakage concern.
+- The paper contains no limitations section.
 
-### Where it could improve
-- Test on real failures, not planted ones.
+### Opportunities for improvement
+- Evaluation on naturally occurring rather than injected failures.
 
-### How they approached it
-Solve the data problem first, then train. Expensive to build (8 H100 GPUs), cheap to run.
+### Methodology
+The data problem is solved first, then the model is trained; construction is expensive (8 H100 GPUs), inference is cheap.
 
-### My thoughts from practice
-The same fault injection could harden agents before launch, like chaos testing in operations. Prevention and diagnosis are both needed.
+### Practitioner perspective
+The same fault-injection pipeline could be used to harden agents before deployment, analogous to chaos engineering in operations. Prevention and diagnosis are complementary.
 
-### Connections
-- [AgentDebug](agentdebug.html): same counterfactual idea, without training.
-- [CHIEF](chief.html): later beat it without training.
+### Relation to other work
+- [AgentDebug](agentdebug.html): the same counterfactual principle without training.
+- [CHIEF](chief.html): later exceeded it without training.
+
+---
+
+**Cite as:** Zhang, G., Wang, J., Chen, J., Zhou, W., Wang, K., & Yan, S. (2026). AgenTracer: Who is inducing failure in the LLM agentic systems? In *Proceedings of the International Conference on Learning Representations (ICLR)*. arXiv:2509.03312.

@@ -11,55 +11,59 @@ nav_order: 14
 - **Venue / Year:** NeurIPS 2025, Datasets and Benchmarks Track
 - **Link:** [arXiv 2503.13657](https://arxiv.org/abs/2503.13657)
 - **Status:** Read
-- **Themes:** [Defining the problem](../themes.html#defining-the-problem-and-naming-failures)
+- **Themes:** [Problem formulation and failure taxonomies](../themes.html#problem-formulation-and-failure-taxonomies)
 
-> **One-line takeaway:** A shared list of names for how multi-agent systems fail, like error codes.
+> **Key takeaway.** A shared taxonomy of multi-agent failure modes, analogous to standardized error codes.
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-Multi-agent frameworks fail often, but there was no common vocabulary for how.
+Multi-agent frameworks fail frequently, but the field lacked a common vocabulary to describe how.
 
-### Key idea
-MAST, a taxonomy of 14 failure modes in 3 groups, built from expert annotation of 150 traces. An LLM-as-a-judge, checked against humans, then labels the rest.
+### Approach
+MAST, a taxonomy of 14 failure modes in 3 categories, derived from expert annotation of 150 traces. An LLM-as-a-judge, validated against human annotators, labels the remaining data.
 
-### Key numbers
-- 3 groups: system design issues (44.2%), inter-agent misalignment (32.3%), task verification (23.5%).
-- Expert agreement κ = 0.88; LLM judge vs. humans κ = 0.77.
+### Key results
+- Categories: system design issues (44.2%), inter-agent misalignment (32.3%), task verification (23.5%).
+- Inter-annotator agreement κ = 0.88; LLM judge vs. humans κ = 0.77.
 - MAST-Data: 1,642 traces from 7 frameworks.
-- Popular frameworks fail 41%–86.7% of tasks.
+- Popular frameworks fail on 41%–86.7% of tasks.
 - **Profile:** Known failure: yes · Re-runs: no · Full trace: yes · Production: no
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-It gives the field shared names for failures.
+### Problem addressed
+It establishes a shared vocabulary for multi-agent failures.
 
-### What I liked
-- Shared vocabulary, like error codes. It makes failures countable and comparable.
-- High agreement between experts, then a judge checked against them.
+### Strengths
+- Standardized categories make failures countable and comparable across systems.
+- The taxonomy is grounded in high-agreement expert annotation before automation.
 
-### What I didn't like
-- It says *what kind* of failure happened, not *which step* caused it.
-- Open-source frameworks on coding, math and general tasks; not production.
+### Limitations
+- It characterizes *what kind* of failure occurred, not *which step* caused it.
+- Evaluation uses open-source frameworks on coding, mathematics, and general tasks rather than production systems.
 
-### Where it could improve
-- *To add.*
+### Opportunities for improvement
+- *To be added.*
 
-### How they approached it
-Grounded theory on real traces: label, group, agree, then automate the labeling with an LLM judge.
+### Methodology
+Grounded theory on execution traces (label, group, reconcile), followed by automated labeling with a validated LLM judge.
 
-### My thoughts from practice
-Every operations team ends up with its own failure categories. Here the categories are about team design (how agents are organized), not about one agent's thinking.
+### Practitioner perspective
+Operations teams typically develop their own failure categories over time. MAST's categories concern how agents are organized as a team, rather than the reasoning of an individual agent.
 
-### Connections
-- [AgentDebug](agentdebug.html): a taxonomy for one agent's thinking (memory, planning, action).
-- [AgentRx](agentrx.html): a taxonomy for the critical step.
-- [Measuring Agents in Production](measuring-agents-in-production.html): same Berkeley group.
+### Relation to other work
+- [AgentDebug](agentdebug.html): a taxonomy of single-agent reasoning errors.
+- [AgentRx](agentrx.html): a taxonomy of the critical step.
+- [Measuring Agents in Production](measuring-agents-in-production.html): from the same research group.
+
+---
+
+**Cite as:** Cemri, M., Pan, M. Z., Yang, S., et al. (2025). Why do multi-agent LLM systems fail? In *Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track*. arXiv:2503.13657.

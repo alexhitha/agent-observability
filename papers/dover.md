@@ -8,60 +8,64 @@ nav_order: 19
 {: .no_toc }
 
 - **Authors:** Ming Ma, Jue Zhang, Fangkai Yang, Yu Kang, Qingwei Lin, Saravan Rajmohan, Dongmei Zhang (Microsoft, Chinese Academy of Sciences)
-- **Venue / Year:** ICLR 2026
+- **Venue / Year:** International Conference on Learning Representations (ICLR), 2026
 - **Link:** [arXiv 2512.06749](https://arxiv.org/abs/2512.06749)
 - **Status:** Read
-- **Themes:** [Finding which step caused a failure](../themes.html#finding-which-step-caused-a-failure)
+- **Themes:** [Failure attribution methods](../themes.html#failure-attribution-methods)
 
-> **One-line takeaway:** A blame read from a log is only a hypothesis until you edit the run, replay it, and see if it succeeds.
+> **Key takeaway.** An attribution derived from a log is a hypothesis until it is tested by intervening in the run and re-executing.
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-Log-only attribution is never tested, and single-step blame is often ill-posed: several different fixes can each repair the same failure.
+Log-based attribution is never validated, and single-step attribution is often ill-posed because several distinct interventions can each repair the same failure.
 
-### Key idea
-Split the run at re-planning points, form one hypothesis per attempt, turn it into a fix (an edited instruction or plan), restore a checkpoint, replay, and label the hypothesis validated, partly validated, refuted, or inconclusive. Measure outcomes (failures flipped to successes), not label accuracy.
+### Approach
+The trajectory is segmented at re-planning points, one hypothesis is formed per segment and translated into an intervention (an edited instruction or plan), a checkpoint is restored, the system is re-executed, and the hypothesis is labeled validated, partially validated, refuted, or inconclusive. Evaluation measures outcomes (failures converted to successes) rather than agreement with labels.
 
-### Key numbers
-- Failures fixed: 17.6% (Who&When), 27.5% (GAIA Level 1), 49% (math, a different framework).
-- Validates or refutes 30–60% of hypotheses.
-- Cost: about 3 attempts × 3 replays ≈ 9 partial runs per failure.
+### Key results
+- Failures repaired: 17.6% (Who&When), 27.5% (GAIA Level 1), 49% (mathematics, a different framework).
+- 30–60% of hypotheses are validated or refuted.
+- Cost: about 3 attempts × 3 replays ≈ 9 partial executions per failure.
 - **Profile:** Known failure: yes · Re-runs: yes (targeted) · Full trace: yes, plus saved checkpoints · Production: no
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-It gives proof by execution, like reproducing a bug in staging.
+### Problem addressed
+It provides proof by execution, analogous to reproducing a defect in a staging environment.
 
-### What I liked
-- The ill-posed critique of one-decisive-step benchmarks.
-- "Inconclusive" means the agent didn't follow the fix, so the fix was never really tested, like a patch that never deployed.
-- Replays revealed missing tools (scroll to bottom, read PDF). Adding them solved 3 cases.
-- It found many unclear labels in Who&When: GPT-5 scored 53% on clear cases vs. 7% on unclear ones.
+### Strengths
+- It offers a well-argued critique of single-decisive-step benchmarks.
+- "Inconclusive" outcomes, where the agent did not follow the intervention, are reported honestly: the intervention was never actually tested.
+- Re-execution exposed missing tools (scrolling, PDF reading); adding them resolved three cases.
+- It identifies many ambiguous labels in Who&When: GPT-5 scored 53% on unambiguous cases and 7% on ambiguous ones.
 
-### What I didn't like
-- Guided trial and error: wrong guesses waste replays and give no result.
-- Who&When logs had no saved state, so the authors had to re-collect runs to replay them.
-- The same few labs and the same framework again.
+### Limitations
+- The procedure amounts to guided trial and error; incorrect hypotheses consume replays without yielding a result.
+- Who&When logs lacked saved state, so the authors had to re-collect trajectories to make them replayable.
+- Evaluation reuses the same few laboratories and frameworks as related work.
 
-### Where it could improve
-- More variety: different frameworks and real production systems.
+### Opportunities for improvement
+- Greater diversity of frameworks, and evaluation on production systems.
 
-### How they approached it
-Treat each blame as a hypothesis and test it by intervention, then measure repairs instead of label matches.
+### Methodology
+Each attribution is treated as a falsifiable hypothesis and tested by intervention; success is measured by repair rather than label agreement.
 
-### My thoughts from practice
-Replays are safe only for read-only tasks. An agent that sends messages or moves money would do it again. It needs a sandbox. I see re-running as a confirmation step after a good diagnosis, not a first tool.
+### Practitioner perspective
+Re-execution is safe only for read-only tasks; an agent that sends messages or transfers funds would repeat those actions, which requires a sandbox. Re-execution is therefore best positioned as a confirmation step after an initial diagnosis, not as the first diagnostic tool.
 
-### Connections
+### Relation to other work
 - [Who&When](who-and-when.html): the benchmark it critiques.
-- [AgentDebug](agentdebug.html): the other re-run method.
-- [AgentRx](agentrx.html): also Microsoft.
+- [AgentDebug](agentdebug.html): the other intervention-based method.
+- [AgentRx](agentrx.html): from the same organization.
+
+---
+
+**Cite as:** Ma, M., Zhang, J., Yang, F., et al. (2026). DoVer: Intervention-driven auto debugging for LLM multi-agent systems. In *Proceedings of the International Conference on Learning Representations (ICLR)*. arXiv:2512.06749.

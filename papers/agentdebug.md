@@ -11,56 +11,60 @@ nav_order: 15
 - **Venue / Year:** arXiv, 2025 (*preprint*)
 - **Link:** [arXiv 2509.25370](https://arxiv.org/abs/2509.25370)
 - **Status:** Read
-- **Themes:** [Defining the problem](../themes.html#defining-the-problem-and-naming-failures) · [Change it and re-run](../themes.html#finding-which-step-caused-a-failure)
+- **Themes:** [Problem formulation and failure taxonomies](../themes.html#problem-formulation-and-failure-taxonomies) · [Failure attribution methods](../themes.html#failure-attribution-methods)
 
-> **One-line takeaway:** One early error cascades; find it, give the agent targeted feedback, and re-run from there.
+> **Key takeaway.** A single early error cascades through later steps; locating it and providing targeted feedback enables recovery.
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-A single root-cause error in one agent spreads through later steps. How do we find it and help the agent recover?
+How can the root-cause error in a single agent's trajectory be identified, and can the agent recover once it is identified?
 
-### Key idea
-AgentErrorTaxonomy (memory, reflection, planning, action, system) and AgentErrorBench (200 annotated failures from ALFWorld, WebShop and GAIA). The method tries a corrected action at each step and re-runs; the earliest fix that succeeds is the root cause. The agent then gets feedback and retries from there.
+### Approach
+AgentErrorTaxonomy (memory, reflection, planning, action, system) and AgentErrorBench (200 annotated failures from ALFWorld, WebShop, and GAIA). The AgentDebug method substitutes a corrected action at each step and re-executes; the earliest correction that succeeds is designated the root cause, after which the agent receives targeted feedback and retries.
 
-### Key numbers
-- Step accuracy 45% vs. 28% for the best baseline; all-correct 24.3% vs. 0.3%.
-- Household task success after up to 5 tries: 21→55, 48→74, 60→84. Small models gain the most.
-- Brute force (fix every step) found only 12%: an LLM's "fix" is often not a real fix.
+### Key results
+- Step accuracy 45% vs. 28% for the strongest baseline; all-correct accuracy 24.3% vs. 0.3%.
+- Household task success after up to five feedback rounds: 21→55%, 48→74%, 60→84%; smaller models benefit most.
+- Exhaustive correction of every step succeeds in only 12% of cases, indicating that LLM-proposed corrections are often not genuine fixes.
 - **Profile:** Known failure: yes · Re-runs: yes · Full trace: yes · Production: no
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-It connects finding a fault to repairing it.
+### Problem addressed
+It links fault localization directly to repair.
 
-### What I liked
-- Figure 1 shows fault → error → failure clearly: a missing button leads to an empty flight and hotel, then a failed booking. The hotel error is only a symptom.
-- Feedback helps small models most.
+### Strengths
+- Figure 1 illustrates the fault → error → failure chain clearly: a missing interface element yields empty flight and hotel results and ultimately a failed booking; the hotel error is a symptom.
+- Feedback yields the largest gains for smaller models.
 
-### What I didn't like
-- Annotator agreement is low (κ 0.55). Memory vs. planning errors are hard to tell apart from logs.
-- Some numbers don't match: the text says failures cluster at steps 6–15, but Figure 3 shows 108 of 199 in steps 1–5. Table 1 and the findings section give different numbers.
-- Results depend heavily on GPT-4.1; other models score 4–16%.
+### Limitations
+- Inter-annotator agreement is low (κ = 0.55); memory and planning errors are difficult to distinguish from logs.
+- Internal inconsistencies: the text reports that failures cluster at steps 6–15, whereas Figure 3 places 108 of 199 within steps 1–5; Table 1 and the findings section report different figures.
+- Results depend heavily on GPT-4.1; other models reach 4–16%.
 
-### Where it could improve
-- Production: a 30-step run could need about 30 re-runs plus 5 feedback re-runs. It needs an answer key to know a fix worked, and re-running is unsafe when actions have side effects.
-- Only 3 benchmarks; no safety-critical domains.
+### Opportunities for improvement
+- Production applicability: a 30-step trajectory may require roughly 30 re-executions plus 5 feedback rounds, success must be verified against an answer key, and re-execution is unsafe when actions have side effects.
+- Evaluation is limited to three benchmarks and excludes safety-critical domains.
 
-### How they approached it
-A recipe several papers share: run your own agents on benchmarks, collect 500+ failures, build a taxonomy with humans, label 200 as the answer key, then test an LLM method against it.
+### Methodology
+A recipe shared by several papers: run agents on benchmarks, collect 500+ failures, derive a taxonomy with human annotators, label 200 cases as ground truth, and evaluate an LLM-based method against it.
 
-### My thoughts from practice
-Too costly and unsafe for production as is. The cascade idea is right, though: the loud error is usually downstream of the real one.
+### Practitioner perspective
+In its current form the method is too costly and unsafe for production use. The cascade model is nevertheless sound: the most visible error is usually downstream of the originating one.
 
-### Connections
-- [MAST](mast.html): team-design failures, not one agent's thinking.
-- [AgenTracer](agentracer.html): trains a model instead, which this paper says is too costly.
-- [DoVer](dover.html): the other "change it and re-run" method.
+### Relation to other work
+- [MAST](mast.html): team-level rather than single-agent failures.
+- [AgenTracer](agentracer.html): trains a dedicated model, which this paper considers too costly.
+- [DoVer](dover.html): the other intervention-based method.
+
+---
+
+**Cite as:** Zhu, K., Liu, Z., Li, B., et al. (2025). Where LLM agents fail and how they can learn from failures. *arXiv:2509.25370*.

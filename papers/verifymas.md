@@ -8,52 +8,58 @@ nav_order: 1
 {: .no_toc }
 
 - **Authors:** Hezhe Qiao, Hanghang Tong, Ee-Peng Lim, Bing Liu, Guansong Pang
-- **Venue / Year:** arXiv, 2026
+- **Venue / Year:** arXiv, 2026 (*preprint*)
 - **Link:** [arXiv 2605.17467](https://arxiv.org/abs/2605.17467)
 - **Status:** Reading
-- **Themes:** [Finding which step caused a failure](../themes.html#finding-which-step-caused-a-failure)
+- **Themes:** [Failure attribution methods](../themes.html#failure-attribution-methods)
 
-> **One-line takeaway:** ...
+This note is in progress. The summary and reflection will be completed after reading.
+{: .note }
+
+> **Key takeaway.** *To be completed after reading.*
 
 1. TOC
 {:toc}
 
 ---
 
-## The paper
+## Summary
 
 ### Problem
-...
+*To be completed after reading.*
 
-### Key idea
-...
+### Approach
+*To be completed after reading.*
 
-### Key numbers
-- ...
+### Key results
+- *To be completed after reading.*
 
 ---
 
-## My reflection
+## Critical reflection
 
-### What problem does it solve?
-...
+### Problem addressed
+*To be completed after reading.*
 
-### What I liked
-- ...
+### Strengths
+- *To be completed after reading.*
 
-### What I didn't like
-- ...
+### Limitations
+- *To be completed after reading.*
 
-### Where it could improve
-- ...
+### Opportunities for improvement
+- *To be completed after reading.*
 
-### How they approached it
-How they framed the problem, structured the paper, and argued their case.
-...
+### Methodology
+*To be completed after reading.*
 
-### My thoughts from practice
-Where this matches or clashes with what I have seen troubleshooting production systems.
-...
+### Practitioner perspective
+*To be completed after reading.*
 
-### Connections
-- [Other paper](other-paper.html): ...
+### Relation to other work
+- [DoVer](dover.html): also treats attribution as hypothesis testing, but verifies by re-execution.
+- [AgentRx](agentrx.html): also checks the trajectory against explicit criteria.
+
+---
+
+**Cite as:** Qiao, H., Tong, H., Lim, E.-P., Liu, B., & Pang, G. (2026). VerifyMAS: Hypothesis verification for failure attribution in LLM-based multi-agent systems. *arXiv:2605.17467*.
