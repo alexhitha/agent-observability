@@ -10,11 +10,8 @@ nav_order: 12
 - **Authors:** Melissa Z. Pan, Negar Arabzadeh, et al. (UC Berkeley, Intesa Sanpaolo, UIUC, Stanford University, IBM Research)
 - **Venue / Year:** International Conference on Machine Learning (ICML), 2026
 - **Link:** [arXiv 2512.04123](https://arxiv.org/abs/2512.04123)
-- **Status:** Reading (pp. 1–6 of 9)
+- **Status:** Read
 - **Themes:** [Agents in production](../themes.html#agents-in-production)
-
-This note is in progress. The summary and reflection will be completed after reading.
-{: .note }
 
 > **Key takeaway.** Production teams deliberately trade capability for control, and reliability is their principal challenge.
 
@@ -56,7 +53,9 @@ It replaces assumptions about production agents with empirical evidence from dep
 - Participation bias: teams willing to be studied may not be representative.
 
 ### Opportunities for improvement
-- *To be completed after reading the evaluation and challenges sections (pp. 7–9).*
+- A follow-up study as practices mature, since the data reflect an early stage of adoption (2025).
+- More real-time and client-facing deployments, which are under-represented.
+- Analysis of production traces themselves: the study observes production through interviews and surveys, not logs.
 
 ### Methodology
 Interviews coded with grounded theory, complemented by a survey for breadth.

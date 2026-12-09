@@ -20,17 +20,16 @@ Papers marked *preprint* had not appeared at a peer-reviewed venue at the time o
 |---|---|---|
 | [VerifyMAS](verifymas.html) | 2026 | Reading |
 | [An Empirical Analysis of Flaky Tests](flaky-tests.html) | 2014 | Reading |
-| [Measuring Agents in Production](measuring-agents-in-production.html) | 2026 | Reading (pp. 1–6 of 9) |
 
 ## Read
 
 | Paper | Year | Key takeaway |
 |---|---|---|
+| [Measuring Agents in Production](measuring-agents-in-production.html) | 2026 | Production teams trade capability for control; reliability is the top challenge |
 | [Trajectory Analysis Survey](wang-trajectory-survey.html) | 2026 | Agents are harder to debug than normal software; step-level fault finding is still weak |
 | [AgentOps Survey](agentops-survey.html) | 2025 | Run agents like any production system; don't blame the model too early |
 | [Who&When](who-and-when.html) | 2025 | Defined the task; LLMs are bad at it |
 | [MAST](mast.html) | 2025 | Shared names for multi-agent failures, like error codes |
-| [AgentFail](agentfail.html) | 2025 | Root causes, not symptoms, organized by how failures are repaired (summary only) |
 | [AgentDebug](agentdebug.html) | 2025 | One early error cascades; find it, give feedback, re-run |
 | [FAMAS](famas.html) | 2025 | Re-run 20 times; actions common in failing runs are suspicious |
 | [CHIEF](chief.html) | 2026 | Rebuild the log as a causal graph; separate cause from symptom |

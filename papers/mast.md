@@ -54,7 +54,7 @@ It establishes a shared vocabulary for multi-agent failures.
 - Evaluation uses open-source frameworks on coding, mathematics, and general tasks rather than production systems.
 - Category percentages differ across the paper's figures because they count different sets of runs; the main figure (p. 2) is the reference.
 - The taxonomy is shaped by multi-agent systems. Single-agent, multi-step pipelines need adapted categories, for example for perception and intent errors, where misalignment occurs between steps rather than between agents.
-- Its failure modes describe symptoms (for example, step repetition) rather than root causes, a critique made by later work ([AgentFail](agentfail.html)).
+- Its failure modes describe symptoms (for example, step repetition) rather than root causes, a critique made by later work (Ma et al., 2025, *arXiv:2509.23735*).
 
 ### Opportunities for improvement
 - Validation of the taxonomy on production traces, since it is derived entirely from research frameworks and benchmark tasks.
@@ -66,7 +66,6 @@ Grounded theory on execution traces (label, group, reconcile), followed by autom
 Operations teams typically develop their own failure categories over time. MAST's categories concern how agents are organized as a team, rather than the reasoning of an individual agent.
 
 ### Relation to other work
-- [AgentFail](agentfail.html): a root-cause taxonomy that builds on and critiques MAST.
 - [AgentDebug](agentdebug.html): a taxonomy of single-agent reasoning errors.
 - [AgentRx](agentrx.html): a taxonomy of the critical step.
 - [Measuring Agents in Production](measuring-agents-in-production.html): from the same research group.
