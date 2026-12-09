@@ -7,7 +7,7 @@ nav_order: 1
 # AI Agent Observability: Reading Notes
 {: .fs-9 }
 
-What I am reading on how to observe, evaluate and debug AI agents, and what I think about it.
+Notes and critical reflections on research in observing, evaluating, and debugging LLM-based agents.
 {: .fs-6 .fw-300 }
 
 ## Why this site
