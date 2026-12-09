@@ -1,0 +1,16 @@
+<meta name="robots" content="noindex, nofollow">
+<script>
+  /* Open links to other websites in a new tab.
+     Block comments only: the theme squeezes HTML onto one line. */
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("a[href^='http']").forEach(function (link) {
+      if (link.hostname !== window.location.hostname) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    });
+  });
+</script>
+<!-- GoatCounter: replace YOURCODE with your GoatCounter site code, then remove these comment markers.
+<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->

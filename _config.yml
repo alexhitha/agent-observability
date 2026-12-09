@@ -1,0 +1,18 @@
+title: "AI Agent Observability: Reading Notes"
+description: Reading notes and reflections on how to observe, evaluate and debug LLM-based AI agents.
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
+color_scheme: light
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "View on GitHub": "https://github.com/alexhitha/agent-observability"
+
+footer_content: "Reading notes on AI agent observability"
+
+exclude:
+  - _templates
+  - README.md
