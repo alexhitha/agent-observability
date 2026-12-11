@@ -18,13 +18,13 @@ Papers marked *preprint* had not appeared at a peer-reviewed venue at the time o
 
 | Paper | Year | Status |
 |---|---|---|
-| [VerifyMAS](verifymas.html) | 2026 | Reading |
 | [An Empirical Analysis of Flaky Tests](flaky-tests.html) | 2014 | Reading |
 
 ## Read
 
 | Paper | Year | Key takeaway |
 |---|---|---|
+| [VerifyMAS](verifymas.html) | 2026 | Check error types one at a time; more errors found, but many false alarms |
 | [Measuring Agents in Production](measuring-agents-in-production.html) | 2026 | Production teams trade capability for control; reliability is the top challenge |
 | [Trajectory Analysis Survey](wang-trajectory-survey.html) | 2026 | Agents are harder to debug than normal software; step-level fault finding is still weak |
 | [AgentOps Survey](agentops-survey.html) | 2025 | Run agents like any production system; don't blame the model too early |

@@ -27,7 +27,7 @@ Ou, T., Guo, W., Gandhi, A., Neubig, G., & Yue, X. (2025). AgentDiagnose: An ope
 
 Pan, M. Z., Arabzadeh, N., et al. (2026). Measuring agents in production. In *Proceedings of the International Conference on Machine Learning (ICML)*. arXiv:2512.04123.
 
-Qiao, H., Tong, H., Lim, E.-P., Liu, B., & Pang, G. (2026). VerifyMAS: Hypothesis verification for failure attribution in LLM-based multi-agent systems. *arXiv:2605.17467*.
+Qiao, H., Tong, H., Lim, E.-P., Liu, B., & Pang, G. (2026). VerifyMAS: Hypothesis verification for failure attribution in LLM-based multi-agent systems. In *Advances in Neural Information Processing Systems (NeurIPS)*. arXiv:2605.17467.
 
 Sigelman, B. H., Barroso, L. A., Burrows, M., et al. (2010). Dapper, a large-scale distributed systems tracing infrastructure. *Google Technical Report*. https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/
 

@@ -12,11 +12,12 @@ A chronological record of reading, newest first. Each entry lists the papers rea
 ## Week of Dec 7, 2026
 
 **Reading**
-- [VerifyMAS](papers/verifymas.html) (Qiao et al., 2026). *Reading.*
+- [VerifyMAS](papers/verifymas.html) (Qiao et al., NeurIPS 2026). *Read.* Error-first verification of 14 failure types improves error-type F1, but the appendix shows the gain is mostly recall; precision falls and many errors are over-reported.
 - [An Empirical Analysis of Flaky Tests](papers/flaky-tests.html) (Luo et al., FSE 2014). *Reading.*
 
 **Open questions**
-- *To be added after reading.*
+- Should attribution methods be required to report precision and recall separately, and false-alarm rates on successful runs?
+- How reliable are benchmark labels produced by keyword rules or by LLM mapping of free-text explanations?
 
 ---
 
